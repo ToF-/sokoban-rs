@@ -113,7 +113,8 @@ impl Game {
 
     pub fn move_towards(&mut self, direction: Direction) {
         self.current_direction = direction;
-        if let Some(moves) = self.puzzle.walk(direction) {
+        if let Some(moves) = self.puzzle.walk(direction)
+        && !self.puzzle().is_solved() {
             self.moves.push(moves)
         }
     }
