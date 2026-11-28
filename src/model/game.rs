@@ -21,6 +21,7 @@ pub struct Game {
     moves: Vec<Vec<Move_>>,
     auto_mode: bool,
     directions: Vec<Direction>,
+    current_direction: Direction,
     history: History,
 }
 
@@ -35,6 +36,7 @@ impl Game {
         let moves = Vec::new();
         let auto_mode = false;
         let directions = Vec::new();
+        let current_direction = Direction::Up;
         let history = History::new();
         Self {
             levels,
@@ -43,6 +45,7 @@ impl Game {
             moves,
             auto_mode,
             directions,
+            current_direction,
             history,
         }
     }
@@ -62,6 +65,10 @@ impl Game {
 
     pub fn puzzle(&self) -> Puzzle {
         self.puzzle.clone()
+    }
+
+    pub fn current_direction(&self) -> Direction {
+        self.current_direction
     }
 
     pub fn auto_mode(&self) -> bool {
@@ -105,6 +112,7 @@ impl Game {
     }
 
     pub fn move_towards(&mut self, direction: Direction) {
+        self.current_direction = direction;
         if let Some(moves) = self.puzzle.walk(direction) {
             self.moves.push(moves)
         }

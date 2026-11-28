@@ -1,10 +1,7 @@
-use crate::graphics::tile::Tiles;
+use crate::gdk::Key;
 use crate::graphics::tile::TILES;
 use crate::graphics::tile::Theme;
-use crate::gdk::Key;
-use crate::graphics::tile::CHAR_TILES;
-use crate::graphics::tile::CharTiles;
-use crate::graphics::tile::char_tile_pixbuf;
+use crate::graphics::tile::Tiles;
 use crate::model::coords::MAX_COL;
 use crate::model::coords::MAX_ROW;
 use crate::model::direction::Direction;
@@ -62,33 +59,42 @@ pub fn build_ascii_char_ui(app: &Application) {
             cr.paint().expect("invalid cairo surface state");
 
             let game = game_rc.borrow_mut();
+            let current_direction = game.current_direction();
             let puzzle = game.puzzle();
             for row in 0..puzzle.height() {
                 for col in 0..puzzle.width() {
                     let coords = (row, col);
                     let element = puzzle.element_at(coords);
+                    let uncovered_element = element.uncover();
                     let pixbuf = TILES.with(|cell| {
-                        let tiles =
-                            cell.get_or_init(|| Tiles::new(THEME));
-                        tiles.pixbuf(&element)
+                        let tiles = cell.get_or_init(|| Tiles::new(THEME));
+                        tiles.pixbuf(&uncovered_element, &current_direction)
                     });
                     let (x, y) = (col as f64 * UNIT as f64, row as f64 * UNIT as f64);
                     cr.set_source_pixbuf(&pixbuf.clone(), x, y);
                     cr.paint().expect("failed to paint sprite");
                     if let Some(letter) = puzzle.find_mark_at_coords(coords) {
                         let pixbuf = TILES.with(|cell| {
-                            let char_tiles =
-                                cell.get_or_init(|| Tiles::new(THEME));
+                            let tiles = cell.get_or_init(|| Tiles::new(THEME));
                             let element = match letter {
                                 'a' => Element::Mark_A,
                                 'b' => Element::Mark_B,
                                 'c' => Element::Mark_C,
                                 _ => Element::Floor,
                             };
-                            char_tile_pixbuf(&element).clone()
+                            tiles.pixbuf(&element, &current_direction).clone()
                         });
                         cr.set_source_pixbuf(&pixbuf.clone(), x, y);
                         cr.paint().expect("failed to paint sprite");
+                    };
+                    if uncovered_element != element {
+                    let pixbuf = TILES.with(|cell| {
+                        let tiles = cell.get_or_init(|| Tiles::new(THEME));
+                        tiles.pixbuf(&element, &current_direction)
+                    });
+                    let (x, y) = (col as f64 * UNIT as f64, row as f64 * UNIT as f64);
+                    cr.set_source_pixbuf(&pixbuf.clone(), x, y);
+                    cr.paint().expect("failed to paint sprite");
                     }
                 }
             }
