@@ -1,3 +1,6 @@
+use crate::graphics::tile::Tiles;
+use crate::graphics::tile::TILES;
+use crate::graphics::tile::Theme;
 use crate::gdk::Key;
 use crate::graphics::tile::CHAR_TILES;
 use crate::graphics::tile::CharTiles;
@@ -10,13 +13,6 @@ use crate::model::game::Game;
 use crate::model::level::Level;
 use crate::model::level::levels_from_bytes;
 use crate::model::puzzle::Puzzle;
-use crate::sprite::Sprite;
-use crate::tile::TILES;
-use crate::tile::Tiles;
-use crate::tile::fixed_for_level;
-use crate::tile::paintable;
-use crate::tile::picture;
-use crate::tile::solid_picture;
 use glib::clone;
 use gtk::gdk;
 use gtk::gdk::prelude::GdkCairoContextExt;
@@ -31,13 +27,10 @@ use std::rc::Rc;
 use std::time::Duration;
 
 pub mod graphics;
-pub mod grid;
 pub mod model;
-pub mod sprite;
-pub mod tile;
 
 const UNIT: f64 = 32.0;
-const GRAPHIC_STYLE: bool = true;
+const THEME: Theme = Theme::Icons;
 
 fn main() -> glib::ExitCode {
     gio::resources_register_include!("myapp.gresource").expect("Failed to register resources.");
@@ -74,16 +67,18 @@ pub fn build_ascii_char_ui(app: &Application) {
                 for col in 0..puzzle.width() {
                     let coords = (row, col);
                     let element = puzzle.element_at(coords);
-                    let pixbuf = CHAR_TILES.with(|cell| {
-                        let char_tiles = cell.get_or_init(|| { CharTiles::from_picture_files(GRAPHIC_STYLE) });
-                        char_tile_pixbuf(&element).clone()
+                    let pixbuf = TILES.with(|cell| {
+                        let tiles =
+                            cell.get_or_init(|| Tiles::new(THEME));
+                        tiles.pixbuf(&element)
                     });
                     let (x, y) = (col as f64 * UNIT as f64, row as f64 * UNIT as f64);
                     cr.set_source_pixbuf(&pixbuf.clone(), x, y);
                     cr.paint().expect("failed to paint sprite");
                     if let Some(letter) = puzzle.find_mark_at_coords(coords) {
-                        let pixbuf = CHAR_TILES.with(|cell| {
-                            let char_tiles = cell.get_or_init(| | { CharTiles::from_picture_files(GRAPHIC_STYLE) });
+                        let pixbuf = TILES.with(|cell| {
+                            let char_tiles =
+                                cell.get_or_init(|| Tiles::new(THEME));
                             let element = match letter {
                                 'a' => Element::Mark_A,
                                 'b' => Element::Mark_B,

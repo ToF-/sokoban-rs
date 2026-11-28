@@ -12,7 +12,6 @@ Direction	/Users/tof/Coding/sokoban-rs/src/model/direction.rs	/^pub enum Directi
 ELEMENT_MAX	/Users/tof/Coding/sokoban-rs/src/model/element.rs	/^pub const ELEMENT_MAX: usize = 30;$/;"	c
 Element	/Users/tof/Coding/sokoban-rs/src/model/element.rs	/^pub enum Element {$/;"	g
 Error	/Users/tof/Coding/sokoban-rs/src/model/element.rs	/^    type Error = ();$/;"	T
-GRAPHIC_STYLE	/Users/tof/Coding/sokoban-rs/src/main.rs	/^const GRAPHIC_STYLE: bool = true;$/;"	c
 Game	/Users/tof/Coding/sokoban-rs/src/model/game.rs	/^pub struct Game {$/;"	s
 Game	/Users/tof/Coding/sokoban-rs/src/old_game.rs	/^pub struct Game {$/;"	s
 Grid	/Users/tof/Coding/sokoban-rs/src/grid.rs	/^pub struct Grid {$/;"	s
@@ -30,8 +29,12 @@ Move_	/Users/tof/Coding/sokoban-rs/src/model/move_.rs	/^pub type Move_ = (Coords
 PathFinder	/Users/tof/Coding/sokoban-rs/src/model/path_finder.rs	/^pub struct PathFinder {$/;"	s
 Puzzle	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^pub struct Puzzle {$/;"	s
 Sprite	/Users/tof/Coding/sokoban-rs/src/sprite.rs	/^pub struct Sprite {$/;"	s
+THEME	/Users/tof/Coding/sokoban-rs/src/main.rs	/^const THEME: Theme = Theme::Icons;$/;"	c
+TILES	/Users/tof/Coding/sokoban-rs/src/graphics/tile.rs	/^    pub static TILES: OnceCell<Tiles> = const { OnceCell::new() };$/;"	c
 TILES	/Users/tof/Coding/sokoban-rs/src/tile.rs	/^pub static TILES: OnceCell<Tiles> = const { OnceCell::new() };$/;"	c
+Theme	/Users/tof/Coding/sokoban-rs/src/graphics/tile.rs	/^pub enum Theme {$/;"	g
 Tile	/Users/tof/Coding/sokoban-rs/src/tile.rs	/^pub struct Tile {$/;"	s
+Tiles	/Users/tof/Coding/sokoban-rs/src/graphics/tile.rs	/^pub struct Tiles {$/;"	s
 Tiles	/Users/tof/Coding/sokoban-rs/src/tile.rs	/^pub struct Tiles {$/;"	s
 UNIT	/Users/tof/Coding/sokoban-rs/src/main.rs	/^const UNIT: f64 = 32.0;$/;"	c
 acquire_level_elements	/Users/tof/Coding/sokoban-rs/src/model/level.rs	/^    fn acquire_level_elements(squares: &mut Vec<Vec<Element>>, bytes: &[u8], coords: Coords) {$/;"	f
@@ -113,6 +116,7 @@ move_	/Users/tof/Coding/sokoban-rs/src/model/move_.rs	/^pub fn move_(coords: Coo
 move_towards	/Users/tof/Coding/sokoban-rs/src/model/game.rs	/^    pub fn move_towards(&mut self, direction: Direction) {$/;"	f
 move_towards	/Users/tof/Coding/sokoban-rs/src/old_game.rs	/^    pub fn move_towards(&self, direction: Direction) {$/;"	f
 moves	/Users/tof/Coding/sokoban-rs/src/model/game.rs	/^    pub fn moves(&self) -> Vec<Vec<Move_>> {$/;"	f
+new	/Users/tof/Coding/sokoban-rs/src/graphics/tile.rs	/^    pub fn new(theme: Theme) -> Self {$/;"	f
 new	/Users/tof/Coding/sokoban-rs/src/grid.rs	/^    pub fn new(width: usize, height: usize) -> Self {$/;"	f
 new	/Users/tof/Coding/sokoban-rs/src/model/game.rs	/^    pub fn new() -> Self {$/;"	f
 new	/Users/tof/Coding/sokoban-rs/src/model/history.rs	/^    pub fn new() -> Self {$/;"	f
@@ -128,7 +132,9 @@ path_from	/Users/tof/Coding/sokoban-rs/src/model/path_finder.rs	/^    fn path_fr
 picture	/Users/tof/Coding/sokoban-rs/src/tile.rs	/^pub fn picture(element: &Element) -> Picture {$/;"	f
 picture_at	/Users/tof/Coding/sokoban-rs/src/tile.rs	/^pub fn picture_at(fixed: &gtk::Fixed, x: f64, y: f64) -> Option<Picture> {$/;"	f
 picture_data	/Users/tof/Coding/sokoban-rs/src/tile.rs	/^fn picture_data(fixed: &gtk::Fixed) -> Vec<(f64, f64, bool)> {$/;"	f
+pixbuf	/Users/tof/Coding/sokoban-rs/src/graphics/tile.rs	/^    pub fn pixbuf(&self, element: &Element) -> Pixbuf {$/;"	f
 pixbuf	/Users/tof/Coding/sokoban-rs/src/graphics/tile.rs	/^    pub fn pixbuf(&self, index: usize) -> Pixbuf {$/;"	f
+pixbuf_for	/Users/tof/Coding/sokoban-rs/src/graphics/tile.rs	/^pub fn pixbuf_for(element: Element, theme: &Theme) -> Pixbuf {$/;"	f
 place	/Users/tof/Coding/sokoban-rs/src/sprite.rs	/^    pub fn place(&mut self, fixed: &Fixed) {$/;"	f
 possible_moves	/Users/tof/Coding/sokoban-rs/src/model/path_finder.rs	/^    fn possible_moves(&self, origin: Coords) -> Vec<Coords> {$/;"	f
 possible_moves	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^    pub fn possible_moves(&self, coords: Coords, direction: Direction) -> Option<Vec<Move_>> {$/;"	f
