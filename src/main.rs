@@ -1,3 +1,4 @@
+use gtk::cairo::Filter;
 use crate::gdk::Key;
 use crate::graphics::tile::TILES;
 use crate::graphics::tile::Theme;
@@ -11,6 +12,7 @@ use crate::model::level::Level;
 use crate::model::level::levels_from_bytes;
 use crate::model::puzzle::Puzzle;
 use glib::clone;
+use gtk::cairo::Antialias;
 use gtk::gdk;
 use gtk::gdk::prelude::GdkCairoContextExt;
 use gtk::gdk_pixbuf::Pixbuf;
@@ -56,6 +58,7 @@ pub fn build_ascii_char_ui(app: &Application) {
         game_rc,
         move |_area, cr, _width, _height| {
             cr.set_source_rgb(223.0 / 255.0, 215.0 / 255.0, 207.0 / 255.0);
+            cr.set_antialias(Antialias::None);
             cr.paint().expect("invalid cairo surface state");
 
             let game = game_rc.borrow_mut();
@@ -70,8 +73,12 @@ pub fn build_ascii_char_ui(app: &Application) {
                         let tiles = cell.get_or_init(|| Tiles::new(THEME));
                         tiles.pixbuf(&uncovered_element, &current_direction)
                     });
-                    let (x, y) = (col as f64 * UNIT as f64, row as f64 * UNIT as f64);
+                    let (x, y) = (
+                        (col as f64 * UNIT as f64).round(),
+                        (row as f64 * UNIT as f64).round(),
+                    );
                     cr.set_source_pixbuf(&pixbuf.clone(), x, y);
+                    cr.source().set_filter(Filter::Nearest);
                     cr.paint().expect("failed to paint sprite");
                     if let Some(letter) = puzzle.find_mark_at_coords(coords) {
                         let pixbuf = TILES.with(|cell| {
@@ -94,6 +101,7 @@ pub fn build_ascii_char_ui(app: &Application) {
                         });
                         let (x, y) = (col as f64 * UNIT as f64, row as f64 * UNIT as f64);
                         cr.set_source_pixbuf(&pixbuf.clone(), x, y);
+                    // cr.source().set_filter(Filter::Nearest);
                         cr.paint().expect("failed to paint sprite");
                     }
                 }
