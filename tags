@@ -5,6 +5,7 @@
 !_TAG_PROGRAM_URL	http://ctags.sourceforge.net	/official site/
 !_TAG_PROGRAM_VERSION	5.8	//
 Coords	/Users/tof/Coding/sokoban-rs/src/model/coords.rs	/^pub type Coords = (usize, usize);$/;"	T
+DIGIT_COORDS	/Users/tof/Coding/sokoban-rs/src/main.rs	/^const DIGIT_COORDS: &[(usize, usize)] = &[(0,0),(0,1),(0,20),(0,21),(0,22),(0,23)];$/;"	c
 Direction	/Users/tof/Coding/sokoban-rs/src/model/direction.rs	/^pub enum Direction {$/;"	g
 ELEMENT_MAX	/Users/tof/Coding/sokoban-rs/src/model/element.rs	/^pub const ELEMENT_MAX: usize = 30;$/;"	c
 Element	/Users/tof/Coding/sokoban-rs/src/model/element.rs	/^pub enum Element {$/;"	g
@@ -73,6 +74,7 @@ initialize_from_bytes	/Users/tof/Coding/sokoban-rs/src/model/level.rs	/^    fn i
 initialize_from_level	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^    fn initialize_from_level() {$/;"	f
 is_solved	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^    pub fn is_solved(&self) -> bool {$/;"	f
 level	/Users/tof/Coding/sokoban-rs/src/model/history.rs	/^    pub fn level(&self) -> usize {$/;"	f
+level_index	/Users/tof/Coding/sokoban-rs/src/model/game.rs	/^    pub fn level_index(&self) -> usize {$/;"	f
 levels_from_bytes	/Users/tof/Coding/sokoban-rs/src/model/level.rs	/^pub fn levels_from_bytes(bytes: &[u8]) -> Vec<Level> {$/;"	f
 list_of_directions	/Users/tof/Coding/sokoban-rs/src/model/direction.rs	/^    fn list_of_directions() {$/;"	f
 load	/Users/tof/Coding/sokoban-rs/src/model/history.rs	/^    pub fn load() -> std::io::Result<Self> {$/;"	f

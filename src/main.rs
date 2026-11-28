@@ -1,3 +1,4 @@
+use crate::model::coords::Coords;
 use crate::gdk::Key;
 use crate::graphics::tile::TILES;
 use crate::graphics::tile::Theme;
@@ -42,6 +43,9 @@ fn main() -> glib::ExitCode {
     app.run()
 }
 
+const DIGIT_COORDS: &[(usize, usize)] = &[(0,0),(0,1),(0,20),(0,21),(0,22),(0,23)];
+
+
 pub fn build_ascii_char_ui(app: &Application) {
     let drawing_area = DrawingArea::builder()
         .content_width(MAX_COL as i32 * UNIT as i32)
@@ -69,11 +73,16 @@ pub fn build_ascii_char_ui(app: &Application) {
             let game = game_rc.borrow_mut();
             let current_direction = game.current_direction();
             let puzzle = game.puzzle();
+
             for row in 0..puzzle.height() {
                 for col in 0..puzzle.width() {
                     let coords = (row, col);
                     let element = puzzle.element_at(coords);
-                    let uncovered_element = element.uncover();
+                    let uncovered_element = if DIGIT_COORDS.contains(&coords) {
+                        Element::Outside
+                    } else {
+                        element.uncover()
+                    };
                     let pixbuf = TILES.with(|cell| {
                         let tiles = cell.get_or_init(|| Tiles::new(THEME));
                         tiles.pixbuf(&uncovered_element, &current_direction)
@@ -89,7 +98,7 @@ pub fn build_ascii_char_ui(app: &Application) {
                         let pixbuf = TILES.with(|cell| {
                             let tiles = cell.get_or_init(|| Tiles::new(THEME));
                             let element = match letter {
-                                'a' => Element::Mark_A,
+                                'a' => Element::Digit_0,
                                 'b' => Element::Mark_B,
                                 'c' => Element::Mark_C,
                                 _ => Element::Floor,
@@ -99,7 +108,8 @@ pub fn build_ascii_char_ui(app: &Application) {
                         cr.set_source_pixbuf(&pixbuf.clone(), x, y);
                         cr.paint().expect("failed to paint sprite");
                     };
-                    if uncovered_element != element {
+                    if uncovered_element != element 
+                        && uncovered_element != Element::Outside {
                         let final_element = if element == Element::Stored {
                             if star_on_crate_rc.get() {
                                 Element::Stored
@@ -120,6 +130,35 @@ pub fn build_ascii_char_ui(app: &Application) {
                     }
                 }
             }
+
+            let level_index = game.level_index();
+            let unit_element = Element::try_from((level_index % 10) + Element::Digit_0 as usize)
+                .expect("element index out of range");
+            let tens_element= Element::try_from((level_index / 10) + Element::Digit_0 as usize)
+                .expect("Element index out of range");
+            let (x, y) = (
+                (0.0 * UNIT as f64).round(),
+                (0.0 * UNIT as f64).round(),
+            );
+            let pixbuf = TILES.with(|cell| {
+                let tiles = cell.get_or_init(|| Tiles::new(THEME));
+                tiles.pixbuf(&tens_element, &current_direction)
+            });
+            cr.set_source_pixbuf(&pixbuf.clone(), x, y);
+            cr.source().set_filter(Filter::Nearest);
+            cr.paint().expect("failed to paint sprite");
+            let level_index = game.level_index();
+            let (x, y) = (
+                (1.0 * UNIT as f64).round(),
+                (0.0 * UNIT as f64).round(),
+            );
+            let pixbuf = TILES.with(|cell| {
+                let tiles = cell.get_or_init(|| Tiles::new(THEME));
+                tiles.pixbuf(&unit_element, &current_direction)
+            });
+            cr.set_source_pixbuf(&pixbuf.clone(), x, y);
+            cr.source().set_filter(Filter::Nearest);
+            cr.paint().expect("failed to paint sprite");
         }
     ));
     let key_controller = gtk::EventControllerKey::new();
@@ -412,7 +451,6 @@ pub fn set_solved_blinking_timer(
                     drawing_area.queue_draw();
                     glib::ControlFlow::Continue
                 } else {
-
                     star_on_crate_rc.set(false);
                     solved_blinking_timer_on_rc.set(false);
                     glib::ControlFlow::Break
@@ -421,3 +459,4 @@ pub fn set_solved_blinking_timer(
         ),
     );
 }
+

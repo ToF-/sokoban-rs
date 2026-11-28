@@ -67,6 +67,10 @@ impl Game {
         self.puzzle.clone()
     }
 
+    pub fn level_index(&self) -> usize {
+        self.level_index
+    }
+
     pub fn current_direction(&self) -> Direction {
         self.current_direction
     }
