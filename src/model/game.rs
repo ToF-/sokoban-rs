@@ -112,15 +112,16 @@ impl Game {
     }
 
     pub fn move_towards(&mut self, direction: Direction) {
-        self.current_direction = direction;
-        if let Some(moves) = self.puzzle.walk(direction)
-        && !self.puzzle().is_solved() {
-            self.moves.push(moves)
+        if !self.puzzle().is_solved() {
+            self.current_direction = direction;
+            if let Some(moves) = self.puzzle.walk(direction) {
+                self.moves.push(moves)
+            }
         }
     }
 
     pub fn previous_level(&mut self) {
-        if self.level_index > 1 {
+        if self.level_index > 0 {
             self.level_index -= 1
         } else {
             self.level_index = LEVEL_MAX - 1
