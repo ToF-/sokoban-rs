@@ -55,7 +55,7 @@ pub fn build_ascii_char_ui(app: &Application) {
         #[strong]
         game_rc,
         move |_area, cr, _width, _height| {
-            cr.set_source_rgb(0.1, 0.1, 0.15);
+            cr.set_source_rgb(223.0 / 255.0, 215.0 / 255.0, 207.0 / 255.0);
             cr.paint().expect("invalid cairo surface state");
 
             let game = game_rc.borrow_mut();
@@ -88,13 +88,13 @@ pub fn build_ascii_char_ui(app: &Application) {
                         cr.paint().expect("failed to paint sprite");
                     };
                     if uncovered_element != element {
-                    let pixbuf = TILES.with(|cell| {
-                        let tiles = cell.get_or_init(|| Tiles::new(THEME));
-                        tiles.pixbuf(&element, &current_direction)
-                    });
-                    let (x, y) = (col as f64 * UNIT as f64, row as f64 * UNIT as f64);
-                    cr.set_source_pixbuf(&pixbuf.clone(), x, y);
-                    cr.paint().expect("failed to paint sprite");
+                        let pixbuf = TILES.with(|cell| {
+                            let tiles = cell.get_or_init(|| Tiles::new(THEME));
+                            tiles.pixbuf(&element, &current_direction)
+                        });
+                        let (x, y) = (col as f64 * UNIT as f64, row as f64 * UNIT as f64);
+                        cr.set_source_pixbuf(&pixbuf.clone(), x, y);
+                        cr.paint().expect("failed to paint sprite");
                     }
                 }
             }

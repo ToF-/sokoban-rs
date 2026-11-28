@@ -41,12 +41,11 @@ impl Tiles {
     }
 
     pub fn pixbuf(&self, element: &Element, direction: &Direction) -> Pixbuf {
-        let element_index = if *element == Element::Sokoban 
-            || *element == Element::OnGoal {
-            ( match direction {
+        let element_index = if *element == Element::Sokoban || *element == Element::OnGoal {
+            (match direction {
                 Direction::Up => Element::Up,
                 Direction::Right => Element::Right,
-                Direction::Down=> Element::Down,
+                Direction::Down => Element::Down,
                 Direction::Left => Element::Left,
             }) as usize
         } else {
