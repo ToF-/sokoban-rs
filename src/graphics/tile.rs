@@ -24,11 +24,15 @@ pub struct CharTiles {
 }
 
 impl CharTiles {
-    pub fn from_picture_files() -> Self {
+    pub fn from_picture_files(graphic: bool) -> Self {
         let pixbufs = (0usize..CHAR_ELEMENT_MAX)
             .map(|index| {
                 let element = Self::char_element(index);
+                if graphic {
+                    make_graphic_tile(&element)
+                } else {
                 make_char_tile(&element)
+                }
             })
             .collect();
         Self { tiles: pixbufs }
@@ -60,7 +64,7 @@ impl CharTiles {
 
 pub fn char_tile_pixbuf(element: &Element) -> Pixbuf {
     CHAR_TILES.with(|cell| {
-        let char_tiles = cell.get_or_init(CharTiles::from_picture_files);
+        let char_tiles = cell.get_or_init(|| { CharTiles::from_picture_files(false) });
         let index = match element {
             Element::Outside => 0,
             Element::Grass_1 => 1,
@@ -97,6 +101,28 @@ pub fn make_char_tile(element: &Element) -> Pixbuf {
         Element::Mark_C => "mark_c",
         Element::OnGoal => "on_goal_char",
         _ => "floor_char",
+    };
+    let file_name = format!("/com/example/MyApp/images/{}.png", tile_name);
+    let pixbuf = Pixbuf::from_resource(&file_name).expect("can't create pixpuf from resource");
+    pixbuf
+}
+
+pub fn make_graphic_tile(element: &Element) -> Pixbuf {
+    let tile_name = match element {
+        Element::Outside => "outside",
+        Element::Grass_1 => "grass_1",
+        Element::Grass_2 => "grass_2",
+        Element::Floor => "floor",
+        Element::Goal => "goal",
+        Element::Sokoban => "sokoban",
+        Element::Crate => "crate",
+        Element::Stored => "stored",
+        Element::Wall => "wall",
+        Element::Mark_A => "mark_a",
+        Element::Mark_B => "mark_b",
+        Element::Mark_C => "mark_c",
+        Element::OnGoal => "sokoban",
+        _ => "floor",
     };
     let file_name = format!("/com/example/MyApp/images/{}.png", tile_name);
     let pixbuf = Pixbuf::from_resource(&file_name).expect("can't create pixpuf from resource");

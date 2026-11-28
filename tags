@@ -4,14 +4,15 @@
 !_TAG_PROGRAM_NAME	Exuberant Ctags	//
 !_TAG_PROGRAM_URL	http://ctags.sourceforge.net	/official site/
 !_TAG_PROGRAM_VERSION	5.8	//
-CHAR_ELEMENT_MAX	/Users/tof/Coding/sokoban-rs/src/graphics/char_display.rs	/^pub const CHAR_ELEMENT_MAX: usize = 13;$/;"	c
-CHAR_TILES	/Users/tof/Coding/sokoban-rs/src/graphics/char_display.rs	/^pub static CHAR_TILES: OnceCell<CharTiles> = const { OnceCell::new() };$/;"	c
-CharTiles	/Users/tof/Coding/sokoban-rs/src/graphics/char_display.rs	/^pub struct CharTiles {$/;"	s
+CHAR_ELEMENT_MAX	/Users/tof/Coding/sokoban-rs/src/graphics/tile.rs	/^pub const CHAR_ELEMENT_MAX: usize = 13;$/;"	c
+CHAR_TILES	/Users/tof/Coding/sokoban-rs/src/graphics/tile.rs	/^pub static CHAR_TILES: OnceCell<CharTiles> = const { OnceCell::new() };$/;"	c
+CharTiles	/Users/tof/Coding/sokoban-rs/src/graphics/tile.rs	/^pub struct CharTiles {$/;"	s
 Coords	/Users/tof/Coding/sokoban-rs/src/model/coords.rs	/^pub type Coords = (usize, usize);$/;"	T
 Direction	/Users/tof/Coding/sokoban-rs/src/model/direction.rs	/^pub enum Direction {$/;"	g
 ELEMENT_MAX	/Users/tof/Coding/sokoban-rs/src/model/element.rs	/^pub const ELEMENT_MAX: usize = 30;$/;"	c
 Element	/Users/tof/Coding/sokoban-rs/src/model/element.rs	/^pub enum Element {$/;"	g
 Error	/Users/tof/Coding/sokoban-rs/src/model/element.rs	/^    type Error = ();$/;"	T
+GRAPHIC_STYLE	/Users/tof/Coding/sokoban-rs/src/main.rs	/^const GRAPHIC_STYLE: bool = true;$/;"	c
 Game	/Users/tof/Coding/sokoban-rs/src/model/game.rs	/^pub struct Game {$/;"	s
 Game	/Users/tof/Coding/sokoban-rs/src/old_game.rs	/^pub struct Game {$/;"	s
 Grid	/Users/tof/Coding/sokoban-rs/src/grid.rs	/^pub struct Grid {$/;"	s
@@ -42,8 +43,8 @@ background_texture	/Users/tof/Coding/sokoban-rs/src/tile.rs	/^fn background_text
 between	/Users/tof/Coding/sokoban-rs/src/model/direction.rs	/^    pub fn between(origin: Coords, destination: Coords) -> Direction {$/;"	f
 build_ascii_char_ui	/Users/tof/Coding/sokoban-rs/src/main.rs	/^pub fn build_ascii_char_ui(app: &Application) {$/;"	f
 calibrate	/Users/tof/Coding/sokoban-rs/src/model/level.rs	/^fn calibrate(bytes: &[u8]) -> Coords {$/;"	f
-char_element	/Users/tof/Coding/sokoban-rs/src/graphics/char_display.rs	/^    pub fn char_element(index: usize) -> Element {$/;"	f
-char_tile_pixbuf	/Users/tof/Coding/sokoban-rs/src/graphics/char_display.rs	/^pub fn char_tile_pixbuf(element: &Element) -> Pixbuf {$/;"	f
+char_element	/Users/tof/Coding/sokoban-rs/src/graphics/tile.rs	/^    pub fn char_element(index: usize) -> Element {$/;"	f
+char_tile_pixbuf	/Users/tof/Coding/sokoban-rs/src/graphics/tile.rs	/^pub fn char_tile_pixbuf(element: &Element) -> Pixbuf {$/;"	f
 clear	/Users/tof/Coding/sokoban-rs/src/grid.rs	/^    pub fn clear(&mut self) {$/;"	f
 clear_fixed	/Users/tof/Coding/sokoban-rs/src/tile.rs	/^fn clear_fixed(fixed: &gtk::Fixed) {$/;"	f
 col	/Users/tof/Coding/sokoban-rs/src/model/coords.rs	/^pub fn col(coords: Coords) -> usize {$/;"	f
@@ -80,7 +81,7 @@ from	/Users/tof/Coding/sokoban-rs/src/model/element.rs	/^    fn from(byte: u8) -
 from	/Users/tof/Coding/sokoban-rs/src/model/element.rs	/^    fn from(state: Element) -> Self {$/;"	f
 from_bytes	/Users/tof/Coding/sokoban-rs/src/model/level.rs	/^    pub fn from_bytes(bytes: &[u8]) -> Level {$/;"	f
 from_level	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^    pub fn from_level(level: &Level) -> Self {$/;"	f
-from_picture_files	/Users/tof/Coding/sokoban-rs/src/graphics/char_display.rs	/^    pub fn from_picture_files() -> Self {$/;"	f
+from_picture_files	/Users/tof/Coding/sokoban-rs/src/graphics/tile.rs	/^    pub fn from_picture_files(graphic: bool) -> Self {$/;"	f
 from_picture_files	/Users/tof/Coding/sokoban-rs/src/tile.rs	/^    pub fn from_picture_files() -> Self {$/;"	f
 goto	/Users/tof/Coding/sokoban-rs/src/model/game.rs	/^    pub fn goto(&mut self, letter: char) {$/;"	f
 goto	/Users/tof/Coding/sokoban-rs/src/old_game.rs	/^    pub fn goto(&mut self, letter: char) {$/;"	f
@@ -99,7 +100,8 @@ list_of_directions	/Users/tof/Coding/sokoban-rs/src/model/direction.rs	/^    fn 
 load	/Users/tof/Coding/sokoban-rs/src/model/history.rs	/^    pub fn load() -> std::io::Result<Self> {$/;"	f
 load_level	/Users/tof/Coding/sokoban-rs/src/model/game.rs	/^    pub fn load_level(&mut self) {$/;"	f
 main	/Users/tof/Coding/sokoban-rs/src/main.rs	/^fn main() -> glib::ExitCode {$/;"	f
-make_char_tile	/Users/tof/Coding/sokoban-rs/src/graphics/char_display.rs	/^pub fn make_char_tile(element: &Element) -> Pixbuf {$/;"	f
+make_char_tile	/Users/tof/Coding/sokoban-rs/src/graphics/tile.rs	/^pub fn make_char_tile(element: &Element) -> Pixbuf {$/;"	f
+make_graphic_tile	/Users/tof/Coding/sokoban-rs/src/graphics/tile.rs	/^pub fn make_graphic_tile(element: &Element) -> Pixbuf {$/;"	f
 make_move	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^    fn make_move(&mut self, move_: Move_) {$/;"	f
 make_moves	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^    pub fn make_moves(&mut self, moves: Vec<Move_>) {$/;"	f
 make_sprite	/Users/tof/Coding/sokoban-rs/src/sprite.rs	/^    pub fn make_sprite(state: &Element, coords: Coords) -> Self {$/;"	f
@@ -126,7 +128,7 @@ path_from	/Users/tof/Coding/sokoban-rs/src/model/path_finder.rs	/^    fn path_fr
 picture	/Users/tof/Coding/sokoban-rs/src/tile.rs	/^pub fn picture(element: &Element) -> Picture {$/;"	f
 picture_at	/Users/tof/Coding/sokoban-rs/src/tile.rs	/^pub fn picture_at(fixed: &gtk::Fixed, x: f64, y: f64) -> Option<Picture> {$/;"	f
 picture_data	/Users/tof/Coding/sokoban-rs/src/tile.rs	/^fn picture_data(fixed: &gtk::Fixed) -> Vec<(f64, f64, bool)> {$/;"	f
-pixbuf	/Users/tof/Coding/sokoban-rs/src/graphics/char_display.rs	/^    pub fn pixbuf(&self, index: usize) -> Pixbuf {$/;"	f
+pixbuf	/Users/tof/Coding/sokoban-rs/src/graphics/tile.rs	/^    pub fn pixbuf(&self, index: usize) -> Pixbuf {$/;"	f
 place	/Users/tof/Coding/sokoban-rs/src/sprite.rs	/^    pub fn place(&mut self, fixed: &Fixed) {$/;"	f
 possible_moves	/Users/tof/Coding/sokoban-rs/src/model/path_finder.rs	/^    fn possible_moves(&self, origin: Coords) -> Vec<Coords> {$/;"	f
 possible_moves	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^    pub fn possible_moves(&self, coords: Coords, direction: Direction) -> Option<Vec<Move_>> {$/;"	f

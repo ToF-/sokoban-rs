@@ -1,1 +1,1 @@
-pub mod char_display;
+pub mod tile;
