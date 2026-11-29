@@ -1,5 +1,5 @@
-use crate::graphics::screen::Screen;
 use crate::gdk::Key;
+use crate::graphics::screen::Screen;
 use crate::graphics::tile::TILES;
 use crate::graphics::tile::Theme;
 use crate::graphics::tile::Tiles;
@@ -58,9 +58,8 @@ pub fn build_ascii_char_ui(app: &Application) {
     let auto_mode_timer_on_rc = Rc::new(Cell::new(false));
     let solved_blinking_timer_on_rc = Rc::new(Cell::new(false));
     let star_on_crate_rc = Rc::new(Cell::new(false));
-    let solved_blinking_on_rc = Rc::new(Cell::new(false));
     let screen = Screen::new();
-    let screen_rc = Rc::new(RefCell::new(screen)); 
+    let screen_rc = Rc::new(RefCell::new(screen));
 
     drawing_area.set_draw_func(clone!(
         #[strong]
@@ -167,8 +166,6 @@ pub fn build_ascii_char_ui(app: &Application) {
         #[strong]
         screen_rc,
         #[strong]
-        solved_blinking_on_rc,
-        #[strong]
         drawing_area,
         #[upgrade_or]
         glib::Propagation::Proceed,
@@ -187,18 +184,14 @@ pub fn build_ascii_char_ui(app: &Application) {
                         set_auto_mode_timer(
                             game_rc.clone(),
                             auto_mode_timer_on_rc.clone(),
-                            solved_blinking_on_rc.clone(),
                             screen_rc.clone(),
                             &drawing_area,
                         );
-                        if game_rc.borrow().puzzle().is_solved() && !solved_blinking_on_rc.get() {
-                            set_solved_blinking_timer(
+                        let game = game_rc.borrow();
+                        if game.puzzle().is_solved() {
+                            screen_rc.borrow().set_blinking_stars_timer(
                                 game_rc.clone(),
-                                solved_blinking_timer_on_rc.clone(),
-                                screen_rc.clone(),
-                                &drawing_area,
-                            );
-                            solved_blinking_on_rc.set(true);
+                                &drawing_area)
                         };
                         glib::Propagation::Proceed
                     }
@@ -243,7 +236,6 @@ pub fn build_ascii_char_ui(app: &Application) {
                         set_auto_mode_timer(
                             game_rc.clone(),
                             auto_mode_timer_on_rc.clone(),
-                            solved_blinking_on_rc.clone(),
                             screen_rc.clone(),
                             &drawing_area,
                         );
@@ -257,7 +249,6 @@ pub fn build_ascii_char_ui(app: &Application) {
                         set_auto_mode_timer(
                             game_rc.clone(),
                             auto_mode_timer_on_rc.clone(),
-                            solved_blinking_on_rc.clone(),
                             screen_rc.clone(),
                             &drawing_area,
                         );
@@ -271,7 +262,6 @@ pub fn build_ascii_char_ui(app: &Application) {
                         set_auto_mode_timer(
                             game_rc.clone(),
                             auto_mode_timer_on_rc.clone(),
-                            solved_blinking_on_rc.clone(),
                             screen_rc.clone(),
                             &drawing_area,
                         );
@@ -310,7 +300,6 @@ pub fn build_ascii_char_ui(app: &Application) {
                                 game.next_level();
                             }
                         };
-                        solved_blinking_on_rc.set(false); 
                         drawing_area.queue_draw();
                         glib::Propagation::Proceed
                     }
@@ -319,7 +308,6 @@ pub fn build_ascii_char_ui(app: &Application) {
                             let mut game = game_rc.borrow_mut();
                             game.previous_level();
                         }
-                        solved_blinking_on_rc.set(false); 
                         drawing_area.queue_draw();
                         glib::Propagation::Proceed
                     }
@@ -342,18 +330,13 @@ pub fn build_ascii_char_ui(app: &Application) {
                             let mut game = game_rc.borrow_mut();
                             game.move_towards(direction);
                         };
-                        let is_solved = {
-                            let game = game_rc.borrow();
-                            game.puzzle().is_solved()
-                        };
-                        if is_solved && !solved_blinking_on_rc.get() {
-                            set_solved_blinking_timer(
+                        let game = game_rc.borrow();
+                        if game.puzzle().is_solved() {
+                            screen_rc.borrow()
+                                .set_blinking_stars_timer(
                                 game_rc.clone(),
-                                solved_blinking_timer_on_rc.clone(),
-                                screen_rc.clone(),
                                 &drawing_area,
                             );
-                            solved_blinking_on_rc.set(true);
                         };
                         drawing_area.queue_draw();
                         glib::Propagation::Proceed
@@ -376,7 +359,6 @@ pub fn build_ascii_char_ui(app: &Application) {
 pub fn set_auto_mode_timer(
     game_rc: Rc<RefCell<Game>>,
     auto_mode_timer_on_rc: Rc<Cell<bool>>,
-    solved_blinking_on_rc: Rc<Cell<bool>>,
     screen_rc: Rc<RefCell<Screen>>,
     drawing_area: &gtk::DrawingArea,
 ) {
@@ -387,8 +369,6 @@ pub fn set_auto_mode_timer(
             game_rc,
             #[strong]
             auto_mode_timer_on_rc,
-            #[strong]
-            solved_blinking_on_rc,
             #[strong]
             screen_rc,
             #[strong]
@@ -403,54 +383,19 @@ pub fn set_auto_mode_timer(
                         false
                     }
                 };
-                if game_rc.borrow().puzzle().is_solved() && !solved_blinking_on_rc.get() {
-                    set_solved_blinking_timer(
-                        game_rc.clone(),
-                        solved_blinking_on_rc.clone(),
-                        screen_rc.clone(),
-                        &drawing_area,
-                    );
-                    solved_blinking_on_rc.set(true);
+                if let Ok(game) = game_rc.try_borrow() {
+                    if game.puzzle().is_solved() {
+                        screen_rc.borrow().set_blinking_stars_timer(
+                            game_rc.clone(),
+                            &drawing_area,
+                        );
+                    }
                 };
                 drawing_area.queue_draw();
                 if auto_mode {
                     glib::ControlFlow::Continue
                 } else {
                     auto_mode_timer_on_rc.set(false);
-                    glib::ControlFlow::Break
-                }
-            }
-        ),
-    );
-}
-
-pub fn set_solved_blinking_timer(
-    game_rc: Rc<RefCell<Game>>,
-    solved_blinking_timer_on_rc: Rc<Cell<bool>>,
-    screen_rc: Rc<RefCell<Screen>>,
-    drawing_area: &gtk::DrawingArea,
-) {
-    glib::timeout_add_local(
-        Duration::from_millis(250),
-        clone!(
-            #[strong]
-            game_rc,
-            #[strong]
-            solved_blinking_timer_on_rc,
-            #[strong]
-            screen_rc,
-            #[strong]
-            drawing_area,
-            move || {
-                if game_rc.borrow().puzzle().is_solved() {
-                    let screen = screen_rc.borrow();
-                    let appear = screen.star_on_crate();
-                    screen.set_star_on_crate(!appear);
-
-                    drawing_area.queue_draw();
-                    glib::ControlFlow::Continue
-                } else {
-                    screen_rc.borrow().set_star_on_crate(false);
                     glib::ControlFlow::Break
                 }
             }

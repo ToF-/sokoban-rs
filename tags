@@ -35,6 +35,7 @@ adjacent_coords_in_given_direction	/Users/tof/Coding/sokoban-rs/src/model/coords
 auto	/Users/tof/Coding/sokoban-rs/src/model/game.rs	/^    pub fn auto(&mut self) {$/;"	f
 auto_mode	/Users/tof/Coding/sokoban-rs/src/model/game.rs	/^    pub fn auto_mode(&self) -> bool {$/;"	f
 between	/Users/tof/Coding/sokoban-rs/src/model/direction.rs	/^    pub fn between(origin: Coords, destination: Coords) -> Direction {$/;"	f
+blinking_stars	/Users/tof/Coding/sokoban-rs/src/graphics/screen.rs	/^    pub fn blinking_stars(&self) -> bool {$/;"	f
 build_ascii_char_ui	/Users/tof/Coding/sokoban-rs/src/main.rs	/^pub fn build_ascii_char_ui(app: &Application) {$/;"	f
 calibrate	/Users/tof/Coding/sokoban-rs/src/model/level.rs	/^fn calibrate(bytes: &[u8]) -> Coords {$/;"	f
 col	/Users/tof/Coding/sokoban-rs/src/model/coords.rs	/^pub fn col(coords: Coords) -> usize {$/;"	f
@@ -119,9 +120,10 @@ run	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^    pub fn run(&mut self,
 save	/Users/tof/Coding/sokoban-rs/src/model/history.rs	/^    pub fn save(&self) -> std::io::Result<()> {$/;"	f
 save_level	/Users/tof/Coding/sokoban-rs/src/model/game.rs	/^    pub fn save_level(&mut self) {$/;"	f
 set_auto_mode_timer	/Users/tof/Coding/sokoban-rs/src/main.rs	/^pub fn set_auto_mode_timer($/;"	f
+set_blinking_stars	/Users/tof/Coding/sokoban-rs/src/graphics/screen.rs	/^    pub fn set_blinking_stars(&self, value: bool) {$/;"	f
+set_blinking_stars_timer	/Users/tof/Coding/sokoban-rs/src/graphics/screen.rs	/^    pub fn set_blinking_stars_timer(&self, game_rc: Rc<RefCell<Game>>, drawing_area: &DrawingArea) {$/;"	f
 set_element_at	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^    pub fn set_element_at(&mut self, coords: Coords, new_element: Element) {$/;"	f
 set_mark	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^    pub fn set_mark(&mut self, letter: char) {$/;"	f
-set_solved_blinking_timer	/Users/tof/Coding/sokoban-rs/src/main.rs	/^pub fn set_solved_blinking_timer($/;"	f
 set_star_on_crate	/Users/tof/Coding/sokoban-rs/src/graphics/screen.rs	/^    pub fn set_star_on_crate(&self, value: bool) {$/;"	f
 size	/Users/tof/Coding/sokoban-rs/src/model/level.rs	/^    pub fn size(&self) -> usize {$/;"	f
 sokoban_can_push_a_crate	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^    fn sokoban_can_push_a_crate() {$/;"	f
