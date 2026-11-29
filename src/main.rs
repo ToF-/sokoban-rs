@@ -116,51 +116,30 @@ pub fn build_ascii_char_ui(app: &Application) {
                         app.quit();
                         glib::Propagation::Stop
                     }
-                    gdk::Key::A => {
-                        let mut game = game_rc.borrow_mut();
-                        game.mark('a');
-                        glib::Propagation::Proceed
-                    }
-                    gdk::Key::B => {
-                        let mut game = game_rc.borrow_mut();
-                        game.mark('b');
-                        glib::Propagation::Proceed
-                    }
-                    gdk::Key::C => {
-                        let mut game = game_rc.borrow_mut();
-                        game.mark('c');
-                        glib::Propagation::Proceed
-                    }
-                    gdk::Key::a => {
+                    gdk::Key::A | gdk::Key::B | gdk::Key::C => {
                         {
                             let mut game = game_rc.borrow_mut();
-                            game.goto('a');
+                            let letter = match keyval {
+                                gdk::Key::A => 'a',
+                                gdk::Key::B => 'b',
+                                gdk::Key::C => 'c',
+                                _ => 'c',
+                            };
+                            game.mark(letter);
                         };
-                        set_auto_mode_timer(
-                            game_rc.clone(),
-                            auto_mode_timer_on_rc.clone(),
-                            screen_rc.clone(),
-                            &drawing_area,
-                        );
+                        drawing_area.queue_draw();
                         glib::Propagation::Proceed
                     }
-                    gdk::Key::b => {
+                    gdk::Key::a | gdk::Key::b | gdk::Key::c => {
                         {
                             let mut game = game_rc.borrow_mut();
-                            game.goto('b');
-                        };
-                        set_auto_mode_timer(
-                            game_rc.clone(),
-                            auto_mode_timer_on_rc.clone(),
-                            screen_rc.clone(),
-                            &drawing_area,
-                        );
-                        glib::Propagation::Proceed
-                    }
-                    gdk::Key::c => {
-                        {
-                            let mut game = game_rc.borrow_mut();
-                            game.goto('c');
+                            let letter = match keyval {
+                                gdk::Key::a => 'a',
+                                gdk::Key::b => 'b',
+                                gdk::Key::c => 'c',
+                                _ => 'c',
+                            };
+                            game.goto(letter);
                         };
                         set_auto_mode_timer(
                             game_rc.clone(),

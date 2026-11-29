@@ -120,7 +120,7 @@ impl Screen {
                             let pixbuf = TILES.with(|cell| {
                                 let tiles = cell.get_or_init(|| Tiles::new(THEME));
                                 let element = match letter {
-                                    'a' => Element::Digit_0,
+                                    'a' => Element::Mark_A,
                                     'b' => Element::Mark_B,
                                     'c' => Element::Mark_C,
                                     _ => Element::Floor,
@@ -158,6 +158,12 @@ impl Screen {
                 let level_index = game.level_index();
                 this.paint_digit(level_index % 10, (0, 1), cr);
                 this.paint_digit(level_index / 10, (0, 0), cr);
+
+                let moves_nb = game.moves().len();
+                this.paint_digit(moves_nb % 10, (0, 23), cr);
+                this.paint_digit((moves_nb / 10) % 10, (0, 22), cr);
+                this.paint_digit((moves_nb / 100) % 10, (0, 21), cr);
+                this.paint_digit((moves_nb / 1000) % 10, (0, 20), cr);
             }
         ));
     }
