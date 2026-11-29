@@ -7,7 +7,7 @@
 Coords	/Users/tof/Coding/sokoban-rs/src/model/coords.rs	/^pub type Coords = (usize, usize);$/;"	T
 DIGIT_COORDS	/Users/tof/Coding/sokoban-rs/src/graphics/screen.rs	/^const DIGIT_COORDS: &[(usize, usize)] = &[(0, 0), (0, 1), (0, 20), (0, 21), (0, 22), (0, 23)];$/;"	c
 Direction	/Users/tof/Coding/sokoban-rs/src/model/direction.rs	/^pub enum Direction {$/;"	g
-ELEMENT_MAX	/Users/tof/Coding/sokoban-rs/src/model/element.rs	/^pub const ELEMENT_MAX: usize = 30;$/;"	c
+ELEMENT_MAX	/Users/tof/Coding/sokoban-rs/src/model/element.rs	/^pub const ELEMENT_MAX: usize = 32;$/;"	c
 Element	/Users/tof/Coding/sokoban-rs/src/model/element.rs	/^pub enum Element {$/;"	g
 Error	/Users/tof/Coding/sokoban-rs/src/model/element.rs	/^    type Error = ();$/;"	T
 Game	/Users/tof/Coding/sokoban-rs/src/model/game.rs	/^pub struct Game {$/;"	s
@@ -63,6 +63,7 @@ fill_around_wall_elements	/Users/tof/Coding/sokoban-rs/src/model/level.rs	/^    
 find_mark_at_coords	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^    pub fn find_mark_at_coords(&self, target: Coords) -> Option<char> {$/;"	f
 find_mark_coords	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^    pub fn find_mark_coords(&self, letter: char) -> Option<Coords> {$/;"	f
 find_path	/Users/tof/Coding/sokoban-rs/src/model/path_finder.rs	/^    pub fn find_path(&mut self, origin: Coords, target: Coords) -> Option<Vec<Direction>> {$/;"	f
+find_possible_destinations	/Users/tof/Coding/sokoban-rs/src/model/path_finder.rs	/^    pub fn find_possible_destinations(&mut self, origin: Coords) -> HashSet<Coords> {$/;"	f
 floor	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^    pub fn floor(&self) -> HashSet<Coords> {$/;"	f
 from	/Users/tof/Coding/sokoban-rs/src/model/direction.rs	/^    fn from(c: char) -> Self {$/;"	f
 from	/Users/tof/Coding/sokoban-rs/src/model/direction.rs	/^    fn from(direction: Direction) -> Self {$/;"	f
@@ -98,6 +99,7 @@ new	/Users/tof/Coding/sokoban-rs/src/model/path_finder.rs	/^    pub fn new(puzzl
 next_level	/Users/tof/Coding/sokoban-rs/src/model/game.rs	/^    pub fn next_level(&mut self) {$/;"	f
 paint_digit	/Users/tof/Coding/sokoban-rs/src/graphics/screen.rs	/^    pub fn paint_digit(&self, digit: usize, coords: Coords, cr: &gtk::cairo::Context) {$/;"	f
 path_finder_finds_a_path_in_a_puzzle_if_unencumbered_by_crates	/Users/tof/Coding/sokoban-rs/src/model/path_finder.rs	/^    fn path_finder_finds_a_path_in_a_puzzle_if_unencumbered_by_crates() {$/;"	f
+path_finder_finds_possible_destinations_from_a_position	/Users/tof/Coding/sokoban-rs/src/model/path_finder.rs	/^    fn path_finder_finds_possible_destinations_from_a_position() {$/;"	f
 path_from	/Users/tof/Coding/sokoban-rs/src/model/path_finder.rs	/^    fn path_from(target: Coords, moves: &HashMap<Coords, Option<Coords>>) -> Vec<Direction> {$/;"	f
 pixbuf_for	/Users/tof/Coding/sokoban-rs/src/graphics/tile.rs	/^pub fn pixbuf_for(element: Element, theme: &Theme) -> Pixbuf {$/;"	f
 pixbuf_for_element	/Users/tof/Coding/sokoban-rs/src/graphics/tile.rs	/^    pub fn pixbuf_for_element(&self, element: &Element) -> Pixbuf {$/;"	f

@@ -125,11 +125,15 @@ pub fn pixbuf_for(element: Element, theme: &Theme) -> Pixbuf {
             Element::Digit_7 => "7_char",
             Element::Digit_8 => "8_char",
             Element::Digit_9 => "9_char",
+            Element::Dark_Floor => "dark_floor",
+            Element::Dark_Goal => "dark_goal",
             _ => "floor_char",
         },
     };
     let resource_file_name = format!("/com/example/MyApp/images/{}.png", tile_name);
-    let pixbuf =
-        Pixbuf::from_resource(&resource_file_name).expect("can't create pixpuf from resource");
+    let pixbuf = Pixbuf::from_resource(&resource_file_name).expect(&format!(
+        "can't create pixpuf from resource {}",
+        resource_file_name
+    ));
     pixbuf
 }

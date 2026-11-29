@@ -31,9 +31,11 @@ pub enum Element {
     Digit_7 = 27,
     Digit_8 = 28,
     Digit_9 = 29,
+    Dark_Floor = 30,
+    Dark_Goal = 31,
 }
 
-pub const ELEMENT_MAX: usize = 30;
+pub const ELEMENT_MAX: usize = 32;
 
 impl From<u8> for Element {
     fn from(byte: u8) -> Self {
@@ -93,6 +95,8 @@ impl TryFrom<usize> for Element {
             27 => Ok(Element::Digit_7),
             28 => Ok(Element::Digit_8),
             29 => Ok(Element::Digit_9),
+            30 => Ok(Element::Dark_Floor),
+            31 => Ok(Element::Dark_Goal),
             _ => Err(()),
         }
     }
@@ -177,6 +181,8 @@ impl Element {
             Element::Digit_7 => 1,
             Element::Digit_8 => 1,
             Element::Digit_9 => 1,
+            Element::Dark_Floor => 0,
+            Element::Dark_Goal => 0,
         }
     }
 }

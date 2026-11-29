@@ -98,6 +98,29 @@ impl PathFinder {
             None
         }
     }
+
+    pub fn find_possible_destinations(&mut self, origin: Coords) -> HashSet<Coords> {
+        let mut to_visit: VecDeque<Coords> = VecDeque::new();
+        let mut visited: HashSet<Coords> = HashSet::new();
+        to_visit.push_back(origin);
+        while let Some(position) = to_visit.pop_front() {
+            for direction in [
+                Direction::Up,
+                Direction::Right,
+                Direction::Down,
+                Direction::Left,
+            ] {
+                if let Some(destination) = adjacent(position, direction)
+                    && !self.blocks.contains(&destination)
+                    && !visited.contains(&destination)
+                {
+                    to_visit.push_back(destination);
+                }
+            }
+            visited.insert(position);
+        }
+        visited.clone()
+    }
 }
 
 #[cfg(test)]
@@ -148,5 +171,49 @@ mod tests {
             .find_path(coords, (coords.0 - 2, coords.1 + 6))
             .expect("didn't find a path");
         assert_eq!(8, result.len());
+    }
+
+    #[test]
+    fn path_finder_finds_possible_destinations_from_a_position() {
+        let coords = puzzle_1().sokoban_coords();
+        let mut path_finder = PathFinder::new(&puzzle_1());
+        let mut result: Vec<Coords> =
+            Vec::from_iter(path_finder.find_possible_destinations(coords));
+        let expected = vec![
+            (9, 11),
+            (10, 11),
+            (11, 11),
+            (11, 17),
+            (11, 18),
+            (11, 19),
+            (11, 20),
+            (12, 9),
+            (12, 10),
+            (12, 11),
+            (12, 12),
+            (12, 13),
+            (12, 14),
+            (12, 15),
+            (12, 16),
+            (12, 17),
+            (12, 18),
+            (12, 19),
+            (12, 20),
+            (13, 8),
+            (13, 12),
+            (13, 14),
+            (13, 17),
+            (13, 18),
+            (13, 19),
+            (13, 20),
+            (14, 8),
+            (14, 9),
+            (14, 10),
+            (14, 11),
+            (14, 12),
+        ];
+
+        result.sort();
+        assert_eq!(expected, result);
     }
 }

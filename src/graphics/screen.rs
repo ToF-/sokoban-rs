@@ -5,6 +5,7 @@ use crate::graphics::tile::Tiles;
 use crate::model::coords::Coords;
 use crate::model::element::Element;
 use crate::model::game::Game;
+use crate::model::path_finder::PathFinder;
 use glib::clone;
 use gtk::DrawingArea;
 use gtk::cairo::Antialias;
@@ -95,6 +96,9 @@ impl Screen {
                 let game = game_rc.borrow_mut();
                 let current_direction = game.current_direction();
                 let puzzle = game.puzzle();
+                let mut path_finder = PathFinder::new(&puzzle);
+                let possible_destinations =
+                    path_finder.find_possible_destinations(puzzle.sokoban_coords());
 
                 for row in 0..puzzle.height() {
                     for col in 0..puzzle.width() {
@@ -105,9 +109,24 @@ impl Screen {
                         } else {
                             element.uncover()
                         };
+                        let uncovered_element = if uncovered_element == Element::Floor {
+                            if possible_destinations.contains(&coords) {
+                                Element::Floor
+                            } else {
+                                Element::Dark_Floor
+                            }
+                        } else if uncovered_element == Element::Goal {
+                            if possible_destinations.contains(&coords) {
+                                Element::Goal
+                            } else {
+                                Element::Dark_Goal
+                            }
+                        } else {
+                            uncovered_element
+                        };
                         let pixbuf = TILES.with(|cell| {
                             let tiles = cell.get_or_init(|| Tiles::new(THEME));
-                            tiles.pixbuf_for_element(&uncovered_element)
+                            tiles.pixbuf_for_element(&element)
                         });
                         let (x, y) = (
                             (col as f64 * UNIT as f64).round(),
