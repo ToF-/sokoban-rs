@@ -58,7 +58,6 @@ pub fn build_ascii_char_ui(app: &Application) {
     screen.set_draw_func(game_rc.clone());
     let screen_rc = Rc::new(RefCell::new(screen));
 
-
     let key_controller = gtk::EventControllerKey::new();
     key_controller.connect_key_pressed(glib::clone!(
         #[weak]

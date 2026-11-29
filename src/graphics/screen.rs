@@ -1,8 +1,8 @@
-
 use crate::graphics::theme::THEME;
 use crate::graphics::theme::Theme;
 use crate::graphics::tile::TILES;
 use crate::graphics::tile::Tiles;
+use crate::model::coords::Coords;
 use crate::model::element::Element;
 use crate::model::game::Game;
 use glib::clone;
@@ -107,7 +107,7 @@ impl Screen {
                         };
                         let pixbuf = TILES.with(|cell| {
                             let tiles = cell.get_or_init(|| Tiles::new(THEME));
-                            tiles.pixbuf(&uncovered_element, &current_direction)
+                            tiles.pixbuf_for_element(&uncovered_element)
                         });
                         let (x, y) = (
                             (col as f64 * UNIT as f64).round(),
@@ -125,7 +125,7 @@ impl Screen {
                                     'c' => Element::Mark_C,
                                     _ => Element::Floor,
                                 };
-                                tiles.pixbuf(&element, &current_direction).clone()
+                                tiles.pixbuf_for_element(&element).clone()
                             });
                             cr.set_source_pixbuf(&pixbuf.clone(), x, y);
                             cr.paint().expect("failed to paint sprite");
@@ -142,7 +142,10 @@ impl Screen {
                             };
                             let pixbuf = TILES.with(|cell| {
                                 let tiles = cell.get_or_init(|| Tiles::new(THEME));
-                                tiles.pixbuf(&final_element, &current_direction)
+                                tiles.pixbuf_for_element_in_direction(
+                                    &final_element,
+                                    &current_direction,
+                                )
                             });
                             let (x, y) = (col as f64 * UNIT as f64, row as f64 * UNIT as f64);
                             cr.set_source_pixbuf(&pixbuf.clone(), x, y);
@@ -153,30 +156,23 @@ impl Screen {
                 }
 
                 let level_index = game.level_index();
-                let unit_element =
-                    Element::try_from((level_index % 10) + Element::Digit_0 as usize)
-                        .expect("element index out of range");
-                let tens_element =
-                    Element::try_from((level_index / 10) + Element::Digit_0 as usize)
-                        .expect("Element index out of range");
-                let (x, y) = ((0.0 * UNIT as f64).round(), (0.0 * UNIT as f64).round());
-                let pixbuf = TILES.with(|cell| {
-                    let tiles = cell.get_or_init(|| Tiles::new(THEME));
-                    tiles.pixbuf(&tens_element, &current_direction)
-                });
-                cr.set_source_pixbuf(&pixbuf.clone(), x, y);
-                cr.source().set_filter(Filter::Nearest);
-                cr.paint().expect("failed to paint sprite");
-                let level_index = game.level_index();
-                let (x, y) = ((1.0 * UNIT as f64).round(), (0.0 * UNIT as f64).round());
-                let pixbuf = TILES.with(|cell| {
-                    let tiles = cell.get_or_init(|| Tiles::new(THEME));
-                    tiles.pixbuf(&unit_element, &current_direction)
-                });
-                cr.set_source_pixbuf(&pixbuf.clone(), x, y);
-                cr.source().set_filter(Filter::Nearest);
-                cr.paint().expect("failed to paint sprite");
+                this.paint_digit(level_index % 10, (0, 1), cr);
+                this.paint_digit(level_index / 10, (0, 0), cr);
             }
         ));
+    }
+
+    pub fn paint_digit(&self, digit: usize, coords: Coords, cr: &gtk::cairo::Context) {
+        let element = Element::try_from(digit + Element::Digit_0 as usize)
+            .expect("element index out of range");
+        let (row, col) = coords;
+        let (x, y) = (col as f64 * UNIT as f64, row as f64 * UNIT as f64);
+        let pixbuf = TILES.with(|cell| {
+            let tiles = cell.get_or_init(|| Tiles::new(THEME));
+            tiles.pixbuf_for_element(&element)
+        });
+        cr.set_source_pixbuf(&pixbuf, x, y);
+        cr.source().set_filter(Filter::Nearest);
+        cr.paint().expect("failed to paint sprite");
     }
 }

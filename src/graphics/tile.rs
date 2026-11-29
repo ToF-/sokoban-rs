@@ -36,7 +36,15 @@ impl Tiles {
         Self { theme, pixbufs }
     }
 
-    pub fn pixbuf(&self, element: &Element, direction: &Direction) -> Pixbuf {
+    pub fn pixbuf_for_element(&self, element: &Element) -> Pixbuf {
+        let element_index = *element as usize;
+        self.pixbufs[element_index].clone()
+    }
+    pub fn pixbuf_for_element_in_direction(
+        &self,
+        element: &Element,
+        direction: &Direction,
+    ) -> Pixbuf {
         let element_index = if *element == Element::Sokoban || *element == Element::OnGoal {
             (match direction {
                 Direction::Up => Element::Up,
