@@ -1,8 +1,9 @@
 use crate::gdk::Key;
 use crate::graphics::screen::Screen;
+use crate::graphics::theme::Theme;
 use crate::graphics::tile::TILES;
-use crate::graphics::tile::Theme;
 use crate::graphics::tile::Tiles;
+use crate::graphics::unit::UNIT;
 use crate::model::coords::Coords;
 use crate::model::coords::MAX_COL;
 use crate::model::coords::MAX_ROW;
@@ -30,9 +31,6 @@ use std::time::Duration;
 pub mod graphics;
 pub mod model;
 
-const UNIT: f64 = 32.0;
-const THEME: Theme = Theme::Icons;
-
 fn main() -> glib::ExitCode {
     gio::resources_register_include!("myapp.gresource").expect("Failed to register resources.");
 
@@ -43,8 +41,6 @@ fn main() -> glib::ExitCode {
     app.connect_activate(build_ascii_char_ui);
     app.run()
 }
-
-const DIGIT_COORDS: &[(usize, usize)] = &[(0, 0), (0, 1), (0, 20), (0, 21), (0, 22), (0, 23)];
 
 pub fn build_ascii_char_ui(app: &Application) {
     let drawing_area = DrawingArea::builder()
@@ -58,103 +54,11 @@ pub fn build_ascii_char_ui(app: &Application) {
     let auto_mode_timer_on_rc = Rc::new(Cell::new(false));
     let solved_blinking_timer_on_rc = Rc::new(Cell::new(false));
     let star_on_crate_rc = Rc::new(Cell::new(false));
-    let screen = Screen::new();
+    let screen = Screen::new(&drawing_area);
+    screen.set_draw_func(game_rc.clone());
     let screen_rc = Rc::new(RefCell::new(screen));
 
-    drawing_area.set_draw_func(clone!(
-        #[strong]
-        game_rc,
-        #[strong]
-        screen_rc,
-        move |_area, cr, _width, _height| {
-            cr.set_source_rgb(223.0 / 255.0, 215.0 / 255.0, 207.0 / 255.0);
-            cr.set_antialias(Antialias::None);
-            cr.paint().expect("invalid cairo surface state");
 
-            let game = game_rc.borrow_mut();
-            let current_direction = game.current_direction();
-            let puzzle = game.puzzle();
-
-            for row in 0..puzzle.height() {
-                for col in 0..puzzle.width() {
-                    let coords = (row, col);
-                    let element = puzzle.element_at(coords);
-                    let uncovered_element = if DIGIT_COORDS.contains(&coords) {
-                        Element::Outside
-                    } else {
-                        element.uncover()
-                    };
-                    let pixbuf = TILES.with(|cell| {
-                        let tiles = cell.get_or_init(|| Tiles::new(THEME));
-                        tiles.pixbuf(&uncovered_element, &current_direction)
-                    });
-                    let (x, y) = (
-                        (col as f64 * UNIT as f64).round(),
-                        (row as f64 * UNIT as f64).round(),
-                    );
-                    cr.set_source_pixbuf(&pixbuf.clone(), x, y);
-                    cr.source().set_filter(Filter::Nearest);
-                    cr.paint().expect("failed to paint sprite");
-                    if let Some(letter) = puzzle.find_mark_at_coords(coords) {
-                        let pixbuf = TILES.with(|cell| {
-                            let tiles = cell.get_or_init(|| Tiles::new(THEME));
-                            let element = match letter {
-                                'a' => Element::Digit_0,
-                                'b' => Element::Mark_B,
-                                'c' => Element::Mark_C,
-                                _ => Element::Floor,
-                            };
-                            tiles.pixbuf(&element, &current_direction).clone()
-                        });
-                        cr.set_source_pixbuf(&pixbuf.clone(), x, y);
-                        cr.paint().expect("failed to paint sprite");
-                    };
-                    if uncovered_element != element && uncovered_element != Element::Outside {
-                        let final_element = if element == Element::Stored {
-                            if screen_rc.borrow().star_on_crate() {
-                                Element::Stored
-                            } else {
-                                Element::Crate
-                            }
-                        } else {
-                            element
-                        };
-                        let pixbuf = TILES.with(|cell| {
-                            let tiles = cell.get_or_init(|| Tiles::new(THEME));
-                            tiles.pixbuf(&final_element, &current_direction)
-                        });
-                        let (x, y) = (col as f64 * UNIT as f64, row as f64 * UNIT as f64);
-                        cr.set_source_pixbuf(&pixbuf.clone(), x, y);
-                        // cr.source().set_filter(Filter::Nearest);
-                        cr.paint().expect("failed to paint sprite");
-                    }
-                }
-            }
-
-            let level_index = game.level_index();
-            let unit_element = Element::try_from((level_index % 10) + Element::Digit_0 as usize)
-                .expect("element index out of range");
-            let tens_element = Element::try_from((level_index / 10) + Element::Digit_0 as usize)
-                .expect("Element index out of range");
-            let (x, y) = ((0.0 * UNIT as f64).round(), (0.0 * UNIT as f64).round());
-            let pixbuf = TILES.with(|cell| {
-                let tiles = cell.get_or_init(|| Tiles::new(THEME));
-                tiles.pixbuf(&tens_element, &current_direction)
-            });
-            cr.set_source_pixbuf(&pixbuf.clone(), x, y);
-            cr.source().set_filter(Filter::Nearest);
-            cr.paint().expect("failed to paint sprite");
-            let level_index = game.level_index();
-            let (x, y) = ((1.0 * UNIT as f64).round(), (0.0 * UNIT as f64).round());
-            let pixbuf = TILES.with(|cell| {
-                let tiles = cell.get_or_init(|| Tiles::new(THEME));
-                tiles.pixbuf(&unit_element, &current_direction)
-            });
-            cr.set_source_pixbuf(&pixbuf.clone(), x, y);
-            cr.source().set_filter(Filter::Nearest);
-            cr.paint().expect("failed to paint sprite");
-        }
-    ));
     let key_controller = gtk::EventControllerKey::new();
     key_controller.connect_key_pressed(glib::clone!(
         #[weak]
@@ -189,9 +93,9 @@ pub fn build_ascii_char_ui(app: &Application) {
                         );
                         let game = game_rc.borrow();
                         if game.puzzle().is_solved() {
-                            screen_rc.borrow().set_blinking_stars_timer(
-                                game_rc.clone(),
-                                &drawing_area)
+                            screen_rc
+                                .borrow()
+                                .set_blinking_stars_timer(game_rc.clone(), &drawing_area)
                         };
                         glib::Propagation::Proceed
                     }
@@ -332,11 +236,9 @@ pub fn build_ascii_char_ui(app: &Application) {
                         };
                         let game = game_rc.borrow();
                         if game.puzzle().is_solved() {
-                            screen_rc.borrow()
-                                .set_blinking_stars_timer(
-                                game_rc.clone(),
-                                &drawing_area,
-                            );
+                            screen_rc
+                                .borrow()
+                                .set_blinking_stars_timer(game_rc.clone(), &drawing_area);
                         };
                         drawing_area.queue_draw();
                         glib::Propagation::Proceed
@@ -385,10 +287,9 @@ pub fn set_auto_mode_timer(
                 };
                 if let Ok(game) = game_rc.try_borrow() {
                     if game.puzzle().is_solved() {
-                        screen_rc.borrow().set_blinking_stars_timer(
-                            game_rc.clone(),
-                            &drawing_area,
-                        );
+                        screen_rc
+                            .borrow()
+                            .set_blinking_stars_timer(game_rc.clone(), &drawing_area);
                     }
                 };
                 drawing_area.queue_draw();

@@ -1,6 +1,7 @@
 use crate::Direction;
 use crate::Puzzle;
-use crate::UNIT;
+use crate::graphics::theme::Theme;
+use crate::graphics::unit::UNIT;
 use crate::model::coords::MAX_COL;
 use crate::model::coords::MAX_ROW;
 use crate::model::element::ELEMENT_MAX;
@@ -14,11 +15,6 @@ use gtk::{Application, DrawingArea};
 use std::cell::OnceCell;
 use std::cell::RefCell;
 use std::rc::Rc;
-
-pub enum Theme {
-    Ascii,
-    Icons,
-}
 
 thread_local! {
     pub static TILES: OnceCell<Tiles> = const { OnceCell::new() };
