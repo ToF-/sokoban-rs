@@ -5,7 +5,7 @@
 !_TAG_PROGRAM_URL	http://ctags.sourceforge.net	/official site/
 !_TAG_PROGRAM_VERSION	5.8	//
 Coords	/Users/tof/Coding/sokoban-rs/src/model/coords.rs	/^pub type Coords = (usize, usize);$/;"	T
-DIGIT_COORDS	/Users/tof/Coding/sokoban-rs/src/main.rs	/^const DIGIT_COORDS: &[(usize, usize)] = &[(0,0),(0,1),(0,20),(0,21),(0,22),(0,23)];$/;"	c
+DIGIT_COORDS	/Users/tof/Coding/sokoban-rs/src/main.rs	/^const DIGIT_COORDS: &[(usize, usize)] = &[(0, 0), (0, 1), (0, 20), (0, 21), (0, 22), (0, 23)];$/;"	c
 Direction	/Users/tof/Coding/sokoban-rs/src/model/direction.rs	/^pub enum Direction {$/;"	g
 ELEMENT_MAX	/Users/tof/Coding/sokoban-rs/src/model/element.rs	/^pub const ELEMENT_MAX: usize = 30;$/;"	c
 Element	/Users/tof/Coding/sokoban-rs/src/model/element.rs	/^pub enum Element {$/;"	g
@@ -23,6 +23,7 @@ MAX_ROW	/Users/tof/Coding/sokoban-rs/src/model/level.rs	/^const MAX_ROW: usize =
 Move_	/Users/tof/Coding/sokoban-rs/src/model/move_.rs	/^pub type Move_ = (Coords, Coords);$/;"	T
 PathFinder	/Users/tof/Coding/sokoban-rs/src/model/path_finder.rs	/^pub struct PathFinder {$/;"	s
 Puzzle	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^pub struct Puzzle {$/;"	s
+Screen	/Users/tof/Coding/sokoban-rs/src/graphics/screen.rs	/^pub struct Screen {$/;"	s
 THEME	/Users/tof/Coding/sokoban-rs/src/main.rs	/^const THEME: Theme = Theme::Icons;$/;"	c
 TILES	/Users/tof/Coding/sokoban-rs/src/graphics/tile.rs	/^    pub static TILES: OnceCell<Tiles> = const { OnceCell::new() };$/;"	c
 Theme	/Users/tof/Coding/sokoban-rs/src/graphics/tile.rs	/^pub enum Theme {$/;"	g
@@ -87,6 +88,7 @@ max_crate	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^    pub fn max_crat
 move_	/Users/tof/Coding/sokoban-rs/src/model/move_.rs	/^pub fn move_(coords: Coords, destination: Coords) -> Move_ {$/;"	f
 move_towards	/Users/tof/Coding/sokoban-rs/src/model/game.rs	/^    pub fn move_towards(&mut self, direction: Direction) {$/;"	f
 moves	/Users/tof/Coding/sokoban-rs/src/model/game.rs	/^    pub fn moves(&self) -> Vec<Vec<Move_>> {$/;"	f
+new	/Users/tof/Coding/sokoban-rs/src/graphics/screen.rs	/^    pub fn new() -> Self {$/;"	f
 new	/Users/tof/Coding/sokoban-rs/src/graphics/tile.rs	/^    pub fn new(theme: Theme) -> Self {$/;"	f
 new	/Users/tof/Coding/sokoban-rs/src/model/game.rs	/^    pub fn new() -> Self {$/;"	f
 new	/Users/tof/Coding/sokoban-rs/src/model/history.rs	/^    pub fn new() -> Self {$/;"	f
@@ -120,6 +122,7 @@ set_auto_mode_timer	/Users/tof/Coding/sokoban-rs/src/main.rs	/^pub fn set_auto_m
 set_element_at	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^    pub fn set_element_at(&mut self, coords: Coords, new_element: Element) {$/;"	f
 set_mark	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^    pub fn set_mark(&mut self, letter: char) {$/;"	f
 set_solved_blinking_timer	/Users/tof/Coding/sokoban-rs/src/main.rs	/^pub fn set_solved_blinking_timer($/;"	f
+set_star_on_crate	/Users/tof/Coding/sokoban-rs/src/graphics/screen.rs	/^    pub fn set_star_on_crate(&self, value: bool) {$/;"	f
 size	/Users/tof/Coding/sokoban-rs/src/model/level.rs	/^    pub fn size(&self) -> usize {$/;"	f
 sokoban_can_push_a_crate	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^    fn sokoban_can_push_a_crate() {$/;"	f
 sokoban_cannot_move_into_walls	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^    fn sokoban_cannot_move_into_walls() {$/;"	f
@@ -127,6 +130,7 @@ sokoban_cannot_push_two_crates	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	
 sokoban_coords	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^    pub fn sokoban_coords(&self) -> Coords {$/;"	f
 sokoban_makes_a_walking_move	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^    fn sokoban_makes_a_walking_move() {$/;"	f
 solution	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^    pub fn solution() -> Vec<Direction> {$/;"	f
+star_on_crate	/Users/tof/Coding/sokoban-rs/src/graphics/screen.rs	/^    pub fn star_on_crate(&self) -> bool {$/;"	f
 try_from	/Users/tof/Coding/sokoban-rs/src/model/element.rs	/^    fn try_from(value: usize) -> Result<Self, Self::Error> {$/;"	f
 uncover	/Users/tof/Coding/sokoban-rs/src/model/element.rs	/^    pub fn uncover(self) -> Element {$/;"	f
 uncovering_an_element_from_a_crate_or_sokoban	/Users/tof/Coding/sokoban-rs/src/model/element.rs	/^    fn uncovering_an_element_from_a_crate_or_sokoban() {$/;"	f
