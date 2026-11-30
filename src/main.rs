@@ -259,24 +259,15 @@ pub fn set_auto_mode_timer(
             #[strong]
             drawing_area,
             move || {
-                let auto_mode = {
-                    let mut game = game_rc.borrow_mut();
-                    if game.auto_mode() {
-                        game.auto();
-                        true
-                    } else {
-                        false
-                    }
-                };
-                if let Ok(game) = game_rc.try_borrow() {
+                let mut game = game_rc.borrow_mut();
+                if game.auto_mode() {
+                    game.auto();
                     if game.puzzle().is_solved() {
                         screen_rc
                             .borrow()
                             .set_blinking_stars_timer(game_rc.clone(), &drawing_area);
-                    }
-                };
-                drawing_area.queue_draw();
-                if auto_mode {
+                    };
+                    drawing_area.queue_draw();
                     glib::ControlFlow::Continue
                 } else {
                     auto_mode_timer_on_rc.set(false);
