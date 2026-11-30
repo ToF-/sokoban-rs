@@ -5,8 +5,9 @@ Implement a Sokoban game in rust with gtk4, one step at a time.
 
 ##  Todo List
 
-- [ ] display level on left of ground 
-- [ ] include tiles for numbers so that level number is part of the drawing
+- [ ] interrupt an auto sequence with any key
+- [x] display level on left of ground 
+- [x] include tiles for numbers so that level number is part of the drawing
 - [ ] sounds
 - [x] store levels done and the score (minimum moves to win)
 - [x] when the puzzle is solved for a level save moves in a history file that can be replayed

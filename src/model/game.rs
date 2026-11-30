@@ -23,6 +23,7 @@ pub struct Game {
     directions: Vec<Direction>,
     current_direction: Direction,
     history: History,
+    mark_impossible_dests: bool,
 }
 
 impl Game {
@@ -47,6 +48,7 @@ impl Game {
             directions,
             current_direction,
             history,
+            mark_impossible_dests: true,
         }
     }
 
@@ -61,6 +63,14 @@ impl Game {
             result.push(Direction::between(coords, destination));
         }
         result
+    }
+
+    pub fn mark_impossible_dests(&self) -> bool {
+        self.mark_impossible_dests
+    }
+
+    pub fn stop_marking_impossible_dests(&mut self) {
+        self.mark_impossible_dests = false
     }
 
     pub fn puzzle(&self) -> Puzzle {
@@ -132,6 +142,7 @@ impl Game {
         };
         self.puzzle = Puzzle::from_level(&self.levels[self.level_index]);
         self.moves = Vec::new();
+        self.mark_impossible_dests = true;
     }
 
     pub fn next_level(&mut self) {
@@ -142,6 +153,7 @@ impl Game {
         };
         self.puzzle = Puzzle::from_level(&self.levels[self.level_index]);
         self.moves = Vec::new();
+        self.mark_impossible_dests = true;
     }
 
     pub fn current_level(&mut self) {

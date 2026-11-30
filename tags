@@ -18,6 +18,7 @@ Level	/Users/tof/Coding/sokoban-rs/src/model/level.rs	/^pub struct Level {$/;"	s
 MAX_COL	/Users/tof/Coding/sokoban-rs/src/model/coords.rs	/^pub const MAX_COL: usize = 24;$/;"	c
 MAX_COL	/Users/tof/Coding/sokoban-rs/src/model/level.rs	/^const MAX_COL: usize = 24;$/;"	c
 MAX_COORDS	/Users/tof/Coding/sokoban-rs/src/model/coords.rs	/^pub const MAX_COORDS: (usize, usize) = (MAX_ROW, MAX_COL);$/;"	c
+MAX_POSSIBLE_DESTINATION_MARK	/Users/tof/Coding/sokoban-rs/src/graphics/screen.rs	/^const MAX_POSSIBLE_DESTINATION_MARK: usize = 100;$/;"	c
 MAX_ROW	/Users/tof/Coding/sokoban-rs/src/model/coords.rs	/^pub const MAX_ROW: usize = 20;$/;"	c
 MAX_ROW	/Users/tof/Coding/sokoban-rs/src/model/level.rs	/^const MAX_ROW: usize = 20;$/;"	c
 Move_	/Users/tof/Coding/sokoban-rs/src/model/move_.rs	/^pub type Move_ = (Coords, Coords);$/;"	T
@@ -87,6 +88,7 @@ main	/Users/tof/Coding/sokoban-rs/src/main.rs	/^fn main() -> glib::ExitCode {$/;
 make_move	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^    fn make_move(&mut self, move_: Move_) {$/;"	f
 make_moves	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^    pub fn make_moves(&mut self, moves: Vec<Move_>) {$/;"	f
 mark	/Users/tof/Coding/sokoban-rs/src/model/game.rs	/^    pub fn mark(&mut self, letter: char) {$/;"	f
+mark_impossible_dests	/Users/tof/Coding/sokoban-rs/src/model/game.rs	/^    pub fn mark_impossible_dests(&self) -> bool {$/;"	f
 max_crate	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^    pub fn max_crate(&self) -> usize {$/;"	f
 move_	/Users/tof/Coding/sokoban-rs/src/model/move_.rs	/^pub fn move_(coords: Coords, destination: Coords) -> Move_ {$/;"	f
 move_towards	/Users/tof/Coding/sokoban-rs/src/model/game.rs	/^    pub fn move_towards(&mut self, direction: Direction) {$/;"	f
@@ -139,6 +141,7 @@ sokoban_coords	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^    pub fn sok
 sokoban_makes_a_walking_move	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^    fn sokoban_makes_a_walking_move() {$/;"	f
 solution	/Users/tof/Coding/sokoban-rs/src/model/puzzle.rs	/^    pub fn solution() -> Vec<Direction> {$/;"	f
 star_on_crate	/Users/tof/Coding/sokoban-rs/src/graphics/screen.rs	/^    pub fn star_on_crate(&self) -> bool {$/;"	f
+stop_marking_impossible_dests	/Users/tof/Coding/sokoban-rs/src/model/game.rs	/^    pub fn stop_marking_impossible_dests(&mut self) {$/;"	f
 try_from	/Users/tof/Coding/sokoban-rs/src/model/element.rs	/^    fn try_from(value: usize) -> Result<Self, Self::Error> {$/;"	f
 uncover	/Users/tof/Coding/sokoban-rs/src/model/element.rs	/^    pub fn uncover(self) -> Element {$/;"	f
 uncovering_an_element_from_a_crate_or_sokoban	/Users/tof/Coding/sokoban-rs/src/model/element.rs	/^    fn uncovering_an_element_from_a_crate_or_sokoban() {$/;"	f

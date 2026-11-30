@@ -22,6 +22,8 @@ const UNIT: f64 = 32.0;
 
 const DIGIT_COORDS: &[(usize, usize)] = &[(0, 0), (0, 1), (0, 20), (0, 21), (0, 22), (0, 23)];
 
+const MAX_POSSIBLE_DESTINATION_MARK: usize = 100;
+
 #[derive(Clone)]
 pub struct Screen {
     drawing_area: DrawingArea,
@@ -93,13 +95,23 @@ impl Screen {
                 cr.set_antialias(Antialias::None);
                 cr.paint().expect("invalid cairo surface state");
 
-                let game = game_rc.borrow_mut();
+                let mut game = game_rc.borrow_mut();
                 let current_direction = game.current_direction();
                 let puzzle = game.puzzle();
                 let mut path_finder = PathFinder::new(&puzzle);
                 let sokoban_coords = puzzle.sokoban_coords();
                 let crate_coords = puzzle.crate_coords();
-                let possible_destinations = path_finder.find_possible_destinations(sokoban_coords);
+                let possible_destinations_opt = if game.mark_impossible_dests() {
+                    let possible_destinations = path_finder.find_possible_destinations(sokoban_coords);
+                    if possible_destinations.len() <= MAX_POSSIBLE_DESTINATION_MARK {
+                        Some(possible_destinations)
+                    } else {
+                        game.stop_marking_impossible_dests();
+                        None
+                    }
+                } else {
+                    None
+                };
 
                 for row in 0..puzzle.height() {
                     for col in 0..puzzle.width() {
@@ -139,8 +151,8 @@ impl Screen {
                             cr.paint().expect("failed to paint sprite");
                         };
                         // paint the "dark" element tile if this destination is not possible
-                        if (uncovered_element == Element::Floor
-                            || uncovered_element == Element::Goal)
+                        if let Some(ref possible_destinations) = possible_destinations_opt
+                            && (uncovered_element == Element::Floor || uncovered_element == Element::Goal)
                             && !possible_destinations.contains(&coords)
                         {
                             let dark_element = if crate_coords.contains(&coords) {
