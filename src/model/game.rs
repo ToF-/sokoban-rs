@@ -138,7 +138,7 @@ impl Game {
         if self.level_index > 0 {
             self.level_index -= 1
         } else {
-            self.level_index = LEVEL_MAX - 1
+            self.level_index = 0;
         };
         self.puzzle = Puzzle::from_level(&self.levels[self.level_index]);
         self.moves = Vec::new();
@@ -146,18 +146,22 @@ impl Game {
     }
 
     pub fn next_level(&mut self) {
-        self.save_level();
-        self.level_index += 1;
-        if self.level_index == LEVEL_MAX {
-            self.level_index = 1
-        };
-        self.puzzle = Puzzle::from_level(&self.levels[self.level_index]);
-        self.moves = Vec::new();
-        self.mark_impossible_dests = true;
+        if self.level_index < self.history.unlocked_level() || self.puzzle().is_solved() {
+            if self.puzzle().is_solved() {
+                self.save_level();
+            };
+            self.level_index += 1;
+            if self.level_index == LEVEL_MAX {
+                self.level_index = 1
+            };
+            self.puzzle = Puzzle::from_level(&self.levels[self.level_index]);
+            self.moves = Vec::new();
+            self.mark_impossible_dests = true;
+        }
     }
 
     pub fn current_level(&mut self) {
-        self.level_index = self.history.level() + 1;
+        self.level_index = self.history.current_level();
         if self.level_index >= LEVEL_MAX {
             self.level_index = 1;
         }

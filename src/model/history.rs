@@ -5,7 +5,8 @@ use std::fs;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct History {
-    level: usize,
+    current_level: usize,
+    unlocked_level: usize,
     moves: Vec<String>,
 }
 
@@ -13,8 +14,13 @@ const HISTORY_FILE: &str = "sokoban_rs.json";
 impl History {
     pub fn new() -> Self {
         let moves = vec![String::new(); LEVEL_MAX];
-        let level = 0;
-        let new = Self { level, moves };
+        let current_level = 0;
+        let unlocked_level = 0;
+        let new = Self {
+            current_level,
+            unlocked_level,
+            moves,
+        };
         if let Ok(history) = Self::load() {
             history
         } else {
@@ -31,12 +37,19 @@ impl History {
         result
     }
 
-    pub fn level(&self) -> usize {
-        self.level
+    pub fn current_level(&self) -> usize {
+        self.current_level
+    }
+
+    pub fn unlocked_level(&self) -> usize {
+        self.unlocked_level
     }
 
     pub fn record_level(&mut self, level: usize, directions: &Vec<Direction>) {
-        self.level = level;
+        self.current_level = level;
+        if self.unlocked_level < level {
+            self.unlocked_level = level
+        };
         let mut s = String::new();
         for direction in directions.iter() {
             s.push(char::from(*direction));
@@ -44,7 +57,10 @@ impl History {
         self.moves[level] = s.clone()
     }
 
-    pub fn save(&self) -> std::io::Result<()> {
+    pub fn save(&mut self) -> std::io::Result<()> {
+        if self.current_level > self.unlocked_level {
+            self.unlocked_level = self.current_level
+        };
         let json = serde_json::to_string_pretty(&self)?;
         match fs::write(&HISTORY_FILE, json) {
             Ok(_) => Ok(()),

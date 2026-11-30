@@ -102,7 +102,8 @@ impl Screen {
                 let sokoban_coords = puzzle.sokoban_coords();
                 let crate_coords = puzzle.crate_coords();
                 let possible_destinations_opt = if game.mark_impossible_dests() {
-                    let possible_destinations = path_finder.find_possible_destinations(sokoban_coords);
+                    let possible_destinations =
+                        path_finder.find_possible_destinations(sokoban_coords);
                     if possible_destinations.len() <= MAX_POSSIBLE_DESTINATION_MARK {
                         Some(possible_destinations)
                     } else {
@@ -152,7 +153,8 @@ impl Screen {
                         };
                         // paint the "dark" element tile if this destination is not possible
                         if let Some(ref possible_destinations) = possible_destinations_opt
-                            && (uncovered_element == Element::Floor || uncovered_element == Element::Goal)
+                            && (uncovered_element == Element::Floor
+                                || uncovered_element == Element::Goal)
                             && !possible_destinations.contains(&coords)
                         {
                             let dark_element = if crate_coords.contains(&coords) {

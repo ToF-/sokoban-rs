@@ -38,11 +38,11 @@ fn main() -> glib::ExitCode {
         .application_id("com.example.MyApp")
         .build();
 
-    app.connect_activate(build_ascii_char_ui);
+    app.connect_activate(build_ui);
     app.run()
 }
 
-pub fn build_ascii_char_ui(app: &Application) {
+pub fn build_ui(app: &Application) {
     let drawing_area = DrawingArea::builder()
         .content_width(MAX_COL as i32 * UNIT as i32)
         .content_height(MAX_ROW as i32 * UNIT as i32)
@@ -178,9 +178,7 @@ pub fn build_ascii_char_ui(app: &Application) {
                     gdk::Key::n | gdk::Key::Tab => {
                         {
                             let mut game = game_rc.borrow_mut();
-                            if game.puzzle_solved() {
-                                game.next_level();
-                            }
+                            game.next_level();
                         };
                         drawing_area.queue_draw();
                         glib::Propagation::Proceed
