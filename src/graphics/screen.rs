@@ -96,6 +96,10 @@ impl Screen {
                 let game = game_rc.borrow_mut();
                 let current_direction = game.current_direction();
                 let puzzle = game.puzzle();
+                let mut path_finder = PathFinder::new(&puzzle);
+                let sokoban_coords = puzzle.sokoban_coords();
+                let crate_coords = puzzle.crate_coords();
+                let possible_destinations = path_finder.find_possible_destinations(sokoban_coords);
 
                 for row in 0..puzzle.height() {
                     for col in 0..puzzle.width() {
@@ -106,6 +110,7 @@ impl Screen {
                         } else {
                             element.uncover()
                         };
+                        // paint the uncovered element tile
                         let pixbuf = TILES.with(|cell| {
                             let tiles = cell.get_or_init(|| Tiles::new(THEME));
                             tiles.pixbuf_for_element(&uncovered_element)
@@ -117,6 +122,8 @@ impl Screen {
                         cr.set_source_pixbuf(&pixbuf.clone(), x, y);
                         cr.source().set_filter(Filter::Nearest);
                         cr.paint().expect("failed to paint sprite");
+
+                        // paint the letter mark if any
                         if let Some(letter) = puzzle.find_mark_at_coords(coords) {
                             let pixbuf = TILES.with(|cell| {
                                 let tiles = cell.get_or_init(|| Tiles::new(THEME));
@@ -131,6 +138,24 @@ impl Screen {
                             cr.set_source_pixbuf(&pixbuf.clone(), x, y);
                             cr.paint().expect("failed to paint sprite");
                         };
+                        // paint the "dark" element tile if this destination is not possible
+                        if (uncovered_element == Element::Floor
+                            || uncovered_element == Element::Goal)
+                            && !possible_destinations.contains(&coords)
+                        {
+                            let dark_element = if crate_coords.contains(&coords) {
+                                Element::Dark_Goal
+                            } else {
+                                Element::Dark_Floor
+                            };
+                            let pixbuf = TILES.with(|cell| {
+                                let tiles = cell.get_or_init(|| Tiles::new(THEME));
+                                tiles.pixbuf_for_element(&dark_element).clone()
+                            });
+                            cr.set_source_pixbuf(&pixbuf.clone(), x, y);
+                            cr.paint().expect("failed to paint sprite");
+                        };
+                        // paint the covering element (crate or sokoban)
                         if uncovered_element != element && uncovered_element != Element::Outside {
                             let final_element = if element == Element::Stored {
                                 if this.star_on_crate() {

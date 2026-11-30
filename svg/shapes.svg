@@ -1089,7 +1089,7 @@
            id="tspan1223"
            x="27.379862"
            y="66.619675">5</tspan></text></g><path
-       style="fill:#af9b87;fill-opacity:1;stroke:#f8d40d;stroke-width:0.2"
+       style="fill:#af8f87;fill-opacity:1;stroke:#8b2c0c;stroke-width:0.2;stroke-opacity:1"
        d="M 0.07071066,93.063819 8.395956,84.737377"
        id="path2055"
        inkscape:export-filename="../resources/images/dark_floor.png"
@@ -1116,6 +1116,6 @@
          inkscape:transform-center-x="0.12417161"
          inkscape:transform-center-y="-0.27178663"
          transform="matrix(0.26445299,0,0,0.27020299,3.5971126,80.452099)" /><path
-         style="fill:#af9b87;fill-opacity:1;stroke:#f8d40d;stroke-width:0.2"
+         style="fill:#af9b87;fill-opacity:1;stroke:#8b2c0c;stroke-width:0.2;stroke-opacity:1"
          d="m 8.537379,93.063219 8.325245,-8.326442"
          id="path2055-1" /></g></g></svg>
