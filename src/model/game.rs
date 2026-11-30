@@ -89,6 +89,10 @@ impl Game {
         self.auto_mode
     }
 
+    pub fn set_auto_mode(&mut self, value: bool) {
+        self.auto_mode = value
+    }
+
     pub fn direction(&self) -> Vec<Direction> {
         self.directions.clone()
     }

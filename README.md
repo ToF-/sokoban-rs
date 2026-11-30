@@ -5,8 +5,8 @@ Implement a Sokoban game in rust with gtk4, one step at a time.
 
 ##  Todo List
 
-- [ ] store the highest level unlocked, and the current level being played
-- [ ] interrupt an auto sequence with any key
+- [x] store the highest level unlocked, and the current level being played
+- [x] interrupt an auto sequence with any key
 - [x] display level on left of ground 
 - [x] include tiles for numbers so that level number is part of the drawing
 - [ ] sounds

@@ -74,7 +74,13 @@ pub fn build_ui(app: &Application) {
         glib::Propagation::Proceed,
         move |_controller, keyval, _keycode, state| {
             let auto_mode_timer_on = auto_mode_timer_on_rc.get();
-            if auto_mode_timer_on {
+            let auto_mode = {
+                let game = game_rc.borrow();
+                game.auto_mode()
+            };
+            if auto_mode {
+                let mut game = game_rc.borrow_mut();
+                game.set_auto_mode(false);
                 glib::Propagation::Stop
             } else {
                 match keyval {
@@ -82,6 +88,7 @@ pub fn build_ui(app: &Application) {
                         {
                             let mut game = game_rc.borrow_mut();
                             game.load_level();
+                            game.set_auto_mode(true);
                         }
                         drawing_area.queue_draw();
                         set_auto_mode_timer(
@@ -96,7 +103,7 @@ pub fn build_ui(app: &Application) {
                                 .borrow()
                                 .set_blinking_stars_timer(game_rc.clone(), &drawing_area)
                         };
-                        glib::Propagation::Proceed
+                        glib::Propagation::Stop
                     }
                     gdk::Key::q => {
                         {
@@ -128,7 +135,7 @@ pub fn build_ui(app: &Application) {
                             game.mark(letter);
                         };
                         drawing_area.queue_draw();
-                        glib::Propagation::Proceed
+                        glib::Propagation::Stop
                     }
                     gdk::Key::a | gdk::Key::b | gdk::Key::c => {
                         {
@@ -147,7 +154,7 @@ pub fn build_ui(app: &Application) {
                             screen_rc.clone(),
                             &drawing_area,
                         );
-                        glib::Propagation::Proceed
+                        glib::Propagation::Stop
                     }
                     gdk::Key::asterisk => {
                         {
@@ -155,7 +162,7 @@ pub fn build_ui(app: &Application) {
                             game.restart();
                         }
                         drawing_area.queue_draw();
-                        glib::Propagation::Proceed
+                        glib::Propagation::Stop
                     }
                     gdk::Key::question => {
                         {
@@ -165,7 +172,7 @@ pub fn build_ui(app: &Application) {
                                 println!("{:?}", direction);
                             }
                         }
-                        glib::Propagation::Proceed
+                        glib::Propagation::Stop
                     }
                     gdk::Key::u | gdk::Key::BackSpace => {
                         {
@@ -173,7 +180,7 @@ pub fn build_ui(app: &Application) {
                             game.undo();
                         }
                         drawing_area.queue_draw();
-                        glib::Propagation::Proceed
+                        glib::Propagation::Stop
                     }
                     gdk::Key::n | gdk::Key::Tab => {
                         {
@@ -181,7 +188,7 @@ pub fn build_ui(app: &Application) {
                             game.next_level();
                         };
                         drawing_area.queue_draw();
-                        glib::Propagation::Proceed
+                        glib::Propagation::Stop
                     }
                     gdk::Key::p => {
                         {
@@ -189,7 +196,7 @@ pub fn build_ui(app: &Application) {
                             game.previous_level();
                         }
                         drawing_area.queue_draw();
-                        glib::Propagation::Proceed
+                        glib::Propagation::Stop
                     }
                     gdk::Key::Right
                     | gdk::Key::r
@@ -217,7 +224,7 @@ pub fn build_ui(app: &Application) {
                                 .set_blinking_stars_timer(game_rc.clone(), &drawing_area);
                         };
                         drawing_area.queue_draw();
-                        glib::Propagation::Proceed
+                        glib::Propagation::Stop
                     }
                     _ => glib::Propagation::Proceed,
                 }
